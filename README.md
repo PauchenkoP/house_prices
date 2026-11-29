@@ -4,10 +4,13 @@ End-to-end machine learning solution for the [Kaggle House Prices](https://www.k
 
 ## Approach
 
-- **Target transformation:** `log1p` on `SalePrice` to reduce right skew; predictions are converted back to dollar space with `expm1`.
-- **Categorical features:** label-encoded via pandas `category` dtype; missing values are filled with `"None"`. To keep the encoding consistent between train and test, categories are fitted on the concatenated train+test set.
-- **Model:** LightGBM Regressor (gradient boosting on decision trees) with `n_estimators=1000`, `learning_rate=0.01`, `random_state=66`.
-- **Validation:** 5-fold cross-validation, RMSE on the log-transformed target.
+**Target transformation:** `log1p` on `SalePrice` to reduce right skew; predictions are converted back to dollar space with `expm1`.
+
+**Categorical features:** label-encoded via pandas `category` dtype; missing values are filled with `"None"`. To keep the encoding consistent between train and test, categories are fitted on the concatenated train+test set.
+
+**Model:** LightGBM Regressor (gradient boosting on decision trees) with `n_estimators=1000`, `learning_rate=0.01`, `random_state=66`.
+
+**Validation:** 5-fold cross-validation, RMSE on the log-transformed target.
 
 ## Results
 
@@ -32,7 +35,7 @@ house_prices/
 
 1. Clone the repository:
    ```bash
-   git clone <repo-url>
+   git clone https://github.com/PauchenkoP/house_prices.git
    cd house_prices
    ```
 2. Install dependencies:
@@ -48,7 +51,7 @@ house_prices/
 
 ## Tech stack
 
-- Python 3.10+
+- Python 3.15
 - pandas, numpy
 - scikit-learn
 - LightGBM
